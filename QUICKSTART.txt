@@ -1,0 +1,188 @@
+LEARNING MANAGEMENT SYSTEM (LMS)
+================================
+
+Quick Start Guide
+=================
+
+1. INSTALL DATABASE
+   ==================
+   URL: http://localhost/LMS/config/setup_db.php
+   
+   This will:
+   - Create database: lms_db
+   - Create all necessary tables
+   - Create admin account (username: admin, password: admin123)
+
+2. LOGIN
+   ======
+   URL: http://localhost/LMS/login.php
+   Username: admin
+   Password: admin123
+
+3. SYSTEM ACCESS
+   ==============
+   - Main URL: http://localhost/LMS/
+   - Setup Guide: http://localhost/LMS/setup.php
+   - Login: http://localhost/LMS/login.php
+   - Register (Students): http://localhost/LMS/register.php
+
+=====================================
+ADMIN CAPABILITIES
+=====================================
+
+Dashboard (/admin/dashboard.php)
+- System overview and statistics
+- Quick access to all functions
+
+User Management (/admin/users.php)
+- Create new student accounts
+- Delete student accounts
+- Reset student passwords
+- View all students list
+
+Assignments (/admin/assignments.php)
+- Create new assignments
+- Set deadlines
+- Edit assignments
+- Delete assignments
+- View assignment details
+
+Submissions (/admin/submissions.php)
+- View student submissions for each assignment
+- Download student work
+- Grade assignments (0-100)
+- Provide feedback/comments to students
+
+Materials (/admin/materials.php)
+- Upload learning materials (PDF, DOCX, etc.)
+- Manage course materials
+- Delete materials
+- Download uploaded materials
+
+=====================================
+STUDENT CAPABILITIES
+=====================================
+
+Dashboard (/student/dashboard.php)
+- Overview of progress
+- Recent assignments
+- Quick submission access
+- Performance statistics
+
+Assignments (/student/assignments.php)
+- View all available assignments
+- See assignment deadlines
+- Submit work (file upload)
+- Check submission status
+- View grades and feedback
+- Download submitted work
+
+Learning Materials (/student/materials.php)
+- View all available materials
+- Download learning resources
+- Access course content
+
+Progress (/student/progress.php)
+- View personal progress stats
+- See all submitted assignments
+- Check grades and feedback
+- Track completion percentage
+- See average grade
+
+=====================================
+DATABASE TABLES
+=====================================
+
+users
+- Stores admin and student accounts
+- Fields: id, username, email, password, role, full_name, registration_date, is_active
+
+assignments
+- Stores assignment information
+- Fields: id, title, description, deadline, created_by, created_date, updated_date
+
+student_assignments
+- Stores student submissions
+- Fields: id, assignment_id, student_id, file_path, file_name, submission_date, status, grade, comments
+
+learning_materials
+- Stores uploaded learning materials
+- Fields: id, title, description, file_path, file_name, uploaded_by, upload_date
+
+student_progress
+- Tracks student progress statistics
+- Fields: id, student_id, total_assignments, submitted_assignments, graded_assignments, average_grade, last_updated
+
+=====================================
+FILE UPLOAD LIMITS
+=====================================
+
+Student Assignment Submissions: 50 MB
+Learning Materials: 100 MB
+
+=====================================
+TROUBLESHOOTING
+=====================================
+
+Q: I get "Connection failed" error
+A: Make sure MySQL is running in XAMPP. Go to XAMPP Control Panel and click Start for MySQL.
+
+Q: Database not found error
+A: Run http://localhost/LMS/config/setup_db.php to create the database
+
+Q: Cannot upload files
+A: Make sure uploads/ folders have correct permissions (should be writable)
+
+Q: Cannot login
+A: Check if database was created properly. Run setup_db.php again if needed.
+
+Q: Getting 404 errors on student/admin pages
+A: Make sure you are logged in first. Use http://localhost/LMS/login.php
+
+=====================================
+PASSWORD MANAGEMENT
+=====================================
+
+Admin Account:
+- Default Username: admin
+- Default Password: admin123
+- CHANGE THIS PASSWORD AFTER FIRST LOGIN!
+
+Student Passwords:
+- Admin can reset any student password from Users page
+- Students can be given temporary passwords when account is created
+- Students should change password after first login (feature can be added)
+
+=====================================
+SECURITY NOTES
+=====================================
+
+1. Passwords are hashed using PHP password_hash() function
+2. Session-based authentication prevents unauthorized access
+3. Role-based access control ensures users see only appropriate content
+4. File uploads have size limits
+5. SQL injection protection through input validation
+6. XSS protection through output escaping
+
+=====================================
+FEATURES SUMMARY
+=====================================
+
+✓ User Authentication (Login/Register)
+✓ Role-based Access Control (Admin/Student)
+✓ Student Management (CRUD operations)
+✓ Password Reset Functionality
+✓ Assignment Creation and Management
+✓ Assignment Submission System
+✓ File Upload/Download
+✓ Grading System
+✓ Progress Tracking
+✓ Learning Materials Management
+✓ Responsive Design
+✓ Clean User Interface
+✓ Secure Password Hashing
+✓ Session Management
+
+================================
+For further assistance, refer to README.txt
+================================

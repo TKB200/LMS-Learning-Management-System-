@@ -1,0 +1,440 @@
+LEARNING MANAGEMENT SYSTEM (LMS)
+Testing & Verification Checklist
+==================================
+
+This document provides a step-by-step checklist to verify that your LMS is fully functional.
+
+====================================
+PHASE 1: INSTALLATION & DATABASE
+====================================
+
+□ XAMPP is installed and running
+  - Apache service is green/running
+  - MySQL service is green/running
+
+□ LMS folder exists at: C:\xampp\htdocs\LMS
+  - Verify all subdirectories exist
+  - Check files are not corrupted
+
+□ Database setup completed
+  - Ran config/setup_db.php
+  - Database 'lms_db' created
+  - All 5 tables created
+  - Default admin account created
+
+□ Can connect to phpMyAdmin
+  - URL: http://localhost/phpmyadmin
+  - Can see lms_db database
+  - All 5 tables exist
+
+□ Directory permissions correct
+  - /uploads/ folder is writable
+  - /uploads/assignments/ exists
+  - /uploads/materials/ exists
+
+====================================
+PHASE 2: LOGIN & AUTHENTICATION
+====================================
+
+□ Access login page
+  - URL: http://localhost/LMS/login.php works
+  - Page displays without errors
+  - Form fields are present
+
+□ Login with default credentials
+  - Username: admin
+  - Password: admin123
+  - Successfully logged in
+  - Redirected to admin dashboard
+
+□ Login validation works
+  - Try invalid username - shows error
+  - Try invalid password - shows error
+  - Try empty fields - shows error
+
+□ Logout function works
+  - Click logout button
+  - Redirected to login page
+  - Session is cleared
+
+□ Session management works
+  - Can navigate between pages while logged in
+  - Browser back button doesn't access logged-out pages
+  - Can't access student pages as admin
+
+====================================
+PHASE 3: ADMIN FEATURES
+====================================
+
+ADMIN DASHBOARD
+□ Dashboard loads correctly
+  - URL: http://localhost/LMS/admin/dashboard.php
+  - Shows total students count
+  - Shows total assignments count
+  - Shows learning materials count
+  - Quick action buttons present
+
+USER MANAGEMENT
+□ Users page loads
+  - URL: http://localhost/LMS/admin/users.php
+  - Shows list of students (if any)
+  - Create student form is visible
+
+□ Create student
+  - Fill all required fields
+  - Click "Create Student"
+  - Student appears in list
+  - Can see registration date
+
+□ Reset password
+  - Click "Reset Password" for a student
+  - Modal dialog appears
+  - Enter new password
+  - Student password is updated
+
+□ Delete student
+  - Click "Delete" button
+  - Confirmation dialog appears
+  - Student is removed from list
+  - No longer can login
+
+ASSIGNMENT MANAGEMENT
+□ Assignments page loads
+  - URL: http://localhost/LMS/admin/assignments.php
+  - Create form is visible
+  - Assignments list displays
+
+□ Create assignment
+  - Enter title, description, deadline
+  - Click "Create Assignment"
+  - Assignment appears in list
+  - Deadline is correctly formatted
+
+□ Edit assignment
+  - Click "Edit" button
+  - Modal opens with current data
+  - Update fields
+  - Changes are saved
+
+□ View submissions
+  - Click "View Submissions"
+  - Goes to submissions page
+  - Assignment title shows
+  - Student list displays (if submitted)
+
+□ Delete assignment
+  - Click "Delete" button
+  - Confirmation appears
+  - Assignment is removed
+
+SUBMISSION GRADING
+□ Submissions page loads
+  - Shows all submissions for assignment
+  - Displays student names
+  - Shows submission status
+
+□ Grade submission
+  - Click "Grade" button
+  - Modal appears for grading
+  - Enter grade (0-100)
+  - Add optional comments
+  - Grade is saved
+
+□ Download submission
+  - Click "Download" button
+  - File downloads successfully
+  - File is not corrupted
+
+LEARNING MATERIALS
+□ Materials page loads
+  - URL: http://localhost/LMS/admin/materials.php
+  - Upload form is visible
+  - Materials list displays
+
+□ Upload material
+  - Select a file (PDF or DOCX)
+  - Enter title and description
+  - Click "Upload Material"
+  - File appears in list
+
+□ Download material
+  - Click "Download" button
+  - File downloads successfully
+  - Original filename is preserved
+
+□ Delete material
+  - Click "Delete" button
+  - Material is removed
+  - File is deleted from server
+
+====================================
+PHASE 4: STUDENT FEATURES
+====================================
+
+STUDENT REGISTRATION
+□ Registration page loads
+  - URL: http://localhost/LMS/register.php
+  - All form fields present
+  - Form validation works
+
+□ Register new student
+  - Fill all required fields
+  - Password matches confirmation
+  - Click "Register"
+  - Success message appears
+  - Can now login with credentials
+
+□ Duplicate username protection
+  - Try registering with existing username
+  - Error message appears
+  - Registration is prevented
+
+STUDENT DASHBOARD
+□ Student dashboard loads
+  - URL: http://localhost/LMS/student/dashboard.php
+  - After login as student
+  - Shows total assignments
+  - Shows submitted count
+  - Shows average grade
+
+□ Dashboard statistics accurate
+  - Counts match actual data
+  - Grade calculation is correct
+  - Assignment status displays properly
+
+STUDENT ASSIGNMENTS
+□ Assignments page loads
+  - Shows all assignments
+  - Deadlines are displayed
+  - Status column shows current status
+
+□ Submit assignment
+  - Click "Submit" button
+  - File picker dialog appears
+  - Select a file
+  - Click "Submit Assignment"
+  - Success message shows
+  - Status changes to "Submitted"
+
+□ Re-submit assignment
+  - Submit different file for same assignment
+  - Previous file is replaced
+  - New submission date recorded
+
+□ Download submitted work
+  - Click "View" button if submitted
+  - Downloaded file is correct
+
+LEARNING MATERIALS
+□ Materials page loads
+  - Shows all available materials
+  - Title and description visible
+  - Download button present
+
+□ Download material
+  - Click "Download" button
+  - File downloads successfully
+  - File is accessible
+
+STUDENT PROGRESS
+□ Progress page loads
+  - Shows statistics cards
+  - Displays detailed assignment list
+  - Shows all submissions
+
+□ Progress statistics accurate
+  - Total assignments count is correct
+  - Submitted percentage calculated correctly
+  - Graded percentage calculated correctly
+  - Average grade is accurate
+
+□ Progress details correct
+  - All submissions listed
+  - Grades display when available
+  - Comments/feedback displays
+  - Status column is accurate
+
+====================================
+PHASE 5: FILE HANDLING
+====================================
+
+□ File upload size limits enforced
+  - Assignment max 50 MB
+  - Materials max 100 MB
+  - Files exceeding limit rejected
+
+□ File storage verification
+  - Submitted files stored in /uploads/assignments/
+  - Material files stored in /uploads/materials/
+  - Files not accessible directly via URL (security)
+
+□ Multiple file format support
+  - Can upload PDF files
+  - Can upload DOCX files
+  - Can upload ZIP files
+  - Can upload TXT files
+  - Original filename preserved
+
+□ File download integrity
+  - Downloaded files match uploaded files
+  - File size is correct
+  - File content is intact
+  - No corruption during transfer
+
+====================================
+PHASE 6: DATA INTEGRITY
+====================================
+
+□ Database constraints working
+  - Can't create duplicate usernames
+  - Can't create duplicate emails
+  - Foreign key relationships maintained
+  - Unique assignments per student
+
+□ Progress calculation accurate
+  - Submission count is correct
+  - Grade average calculated correctly
+  - Percentage calculations are accurate
+
+□ Data isolation
+  - Students can only see their own data
+  - Admin can see all student data
+  - Can't access other student submissions
+  - Can't modify other student grades
+
+====================================
+PHASE 7: SECURITY
+====================================
+
+□ Password security
+  - Passwords are hashed (not plain text)
+  - Can't see password in database
+  - Password verification works correctly
+
+□ Access control
+  - Can't access admin pages as student
+  - Can't access student pages as admin
+  - Unauthorized access shows error page
+
+□ Session security
+  - Session expires after inactivity
+  - Can't use back button after logout
+  - Session data is not exposed in URL
+
+□ SQL injection prevention
+  - Searching with SQL syntax doesn't break system
+  - Input validation prevents injections
+  - Database remains secure
+
+□ File upload security
+  - Can't execute files directly
+  - Can only download/view files
+  - No path traversal possible
+
+====================================
+PHASE 8: RESPONSIVE DESIGN
+====================================
+
+□ Desktop display (1200px+)
+  - Layout looks good
+  - All elements visible
+  - Navigation works properly
+  - Tables display correctly
+
+□ Tablet display (768px - 1199px)
+  - Layout adapts properly
+  - Mobile menu appears if implemented
+  - Touch-friendly buttons
+  - Tables remain readable
+
+□ Mobile display (< 768px)
+  - Single column layout
+  - Easy to navigate
+  - Forms are readable
+  - Upload buttons work
+
+====================================
+PHASE 9: BROWSER COMPATIBILITY
+====================================
+
+□ Chrome (latest version)
+  - All pages load correctly
+  - Forms submit properly
+  - Files upload/download
+  - No console errors
+
+□ Firefox (latest version)
+  - All pages load correctly
+  - Forms function properly
+  - File handling works
+  - No console errors
+
+□ Edge / Safari
+  - Basic functionality works
+  - Navigation is smooth
+  - Forms are usable
+
+====================================
+PHASE 10: PERFORMANCE
+====================================
+
+□ Page loading speed
+  - Pages load within 3 seconds
+  - No significant lag
+  - Database queries complete quickly
+
+□ File upload/download speed
+  - Small files upload instantly
+  - Large files upload in reasonable time
+  - Downloads are fast
+
+□ Database performance
+  - List pages load quickly
+  - Search/filter works fast
+  - No timeout errors
+
+====================================
+TESTING SUMMARY
+====================================
+
+Total test items: [Count from above]
+Tests passed: □
+Tests failed: □
+
+Critical Issues Found: 
+- [List any critical bugs]
+
+Minor Issues Found:
+- [List minor improvements]
+
+System Status: 
+□ READY FOR PRODUCTION
+□ NEEDS FIXES
+□ IN PROGRESS
+
+Tested by: _______________
+Date: _______________
+
+Notes:
+_________________________
+_________________________
+_________________________
+
+====================================
+SIGN OFF
+====================================
+
+I have tested the LMS system and verify that:
+□ All critical features work correctly
+□ User authentication is secure
+□ File uploads and downloads work
+□ Student progress tracking is accurate
+□ Admin controls function properly
+□ System is ready for use
+
+Signature: _______________
+Date: _______________
+
+====================================
+END OF TESTING CHECKLIST
+====================================

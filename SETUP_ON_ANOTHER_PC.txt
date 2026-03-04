@@ -1,0 +1,139 @@
+===============================================
+LMS SETUP ON ANOTHER PC - LOCAL HOST
+Steps to Install & Configure Learning Management System
+===============================================
+
+STEP 1: INSTALL XAMPP
+=====================
+1. Download XAMPP from: https://www.apachefriends.org/
+2. Choose the latest version with PHP 8.0 or higher
+3. Run the installer (.exe file)
+4. Follow installation wizard:
+   - Choose installation folder (default: C:\xampp\)
+   - Select Apache and MySQL components
+   - Click "Install"
+5. Complete installation and close installer
+
+STEP 2: COPY LMS FOLDER
+=======================
+1. Get the LMS folder (from source PC or USB)
+2. Copy entire LMS folder to: C:\xampp\htdocs\
+3. Verify path exists: C:\xampp\htdocs\LMS\
+4. Check all subdirectories are present:
+   - admin/, student/, config/, includes/, uploads/, css/
+
+STEP 3: START XAMPP SERVICES
+=============================
+1. Open XAMPP Control Panel (from Start Menu or Desktop)
+2. Click "Start" button next to Apache
+   - Wait for it to turn green (running)
+3. Click "Start" button next to MySQL
+   - Wait for it to turn green (running)
+4. Both services are now active
+
+STEP 4: INITIALIZE DATABASE
+============================
+1. Open your web browser (Chrome, Firefox, Edge)
+2. In address bar, type: http://localhost/LMS/config/setup_db.php
+3. Press Enter
+4. Watch for success messages:
+   - "Database created successfully"
+   - "Tables created successfully"
+   - "Default admin user created"
+5. System is now ready to use
+
+STEP 5: ACCESS THE LMS
+======================
+1. Open browser and go to: http://localhost/LMS/
+2. You will be redirected to login page
+3. Enter default credentials:
+   - Username: admin
+   - Password: admin123
+4. Click "Login"
+5. You are now logged in as administrator
+
+STEP 6: CHANGE ADMIN PASSWORD (IMPORTANT!)
+===========================================
+1. Once logged in, go to "Users" menu
+2. Find your admin account in the list
+3. Click "Reset Password"
+4. Enter new secure password
+5. Click "Reset Password" button
+6. Password is now updated
+
+STEP 7: CREATE TEST STUDENT ACCOUNT
+====================================
+1. Stay in Users page
+2. Fill "Create New Student" form:
+   - Full Name: Test Student
+   - Username: teststudent
+   - Email: test@example.com
+   - Password: test123
+3. Click "Create Student"
+4. Student account is created
+
+STEP 8: TEST THE SYSTEM
+=======================
+1. Logout from admin account
+2. Try login as student:
+   - Username: teststudent
+   - Password: test123
+3. Verify student dashboard loads
+4. Logout and login back as admin
+
+STEP 9: VERiFY ALL SERVICES
+============================
+□ XAMPP Control Panel shows:
+  - Apache: Running (green light)
+  - MySQL: Running (green light)
+□ Browser can access: http://localhost/LMS/
+□ Login/logout works correctly
+□ Admin and student pages are accessible
+□ Files can be uploaded to uploads/ folder
+
+STEP 10: START USING
+====================
+1. Admin: Create assignments and upload materials
+2. Students: Register, submit work, download materials
+3. Admin: Grade submissions and provide feedback
+4. Students: Track progress and view grades
+
+TROUBLESHOOTING
+===============
+✓ Pages won't load?
+  → Check XAMPP services are running (green lights)
+  → Verify folder at C:\xampp\htdocs\LMS\
+
+✓ Database error?
+  → Run setup_db.php again
+  → Check MySQL is running in XAMPP Control Panel
+
+✓ Login fails?
+  → Clear browser cache (Ctrl+Shift+Delete)
+  → Check database was created in XAMPP
+
+✓ File upload fails?
+  → Check uploads/ folder exists
+  → Verify folder permissions (should be writable)
+
+SYSTEM REQUIREMENTS
+===================
+- Windows 7 or higher
+- 500 MB free disk space
+- 2 GB RAM minimum
+- Modern web browser
+- XAMPP installed and running
+
+IMPORTANT NOTES
+===============
+1. XAMPP must be running every time you use LMS
+2. Database only works when MySQL is active
+3. Change default admin password immediately
+4. Backup database regularly
+5. Don't delete uploads/ folder
+6. Keep LMS folder at C:\xampp\htdocs\LMS\
+
+System is now fully operational on your PC!
+For detailed help, see INSTALLATION_GUIDE.txt
+
+===============================================

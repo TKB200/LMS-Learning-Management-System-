@@ -1,0 +1,445 @@
+LEARNING MANAGEMENT SYSTEM (LMS)
+Complete Installation & User Guide
+====================================
+
+TABLE OF CONTENTS
+1. System Requirements
+2. Installation Steps
+3. Database Setup
+4. Default Credentials
+5. Admin Dashboard & Features
+6. Student Dashboard & Features
+7. File Management
+8. Troubleshooting
+9. Security Best Practices
+
+====================================
+1. SYSTEM REQUIREMENTS
+====================================
+
+Minimum Requirements:
+- XAMPP (or Apache + PHP + MySQL stack)
+- PHP 7.0 or higher
+- MySQL 5.7 or MariaDB 10.2 or higher
+- Modern web browser (Chrome, Firefox, Edge, Safari)
+- 100 MB free disk space
+
+Optional Enhancements:
+- SSL certificate (for HTTPS)
+- Email service (for notifications - not yet implemented)
+- CDN (for better performance)
+
+====================================
+2. INSTALLATION STEPS
+====================================
+
+Step 1: Download and Extract Files
+-----------------------------------
+1. Extract the LMS folder to: C:\xampp\htdocs\LMS
+2. Ensure all subdirectories and files are present
+3. Check that uploads/ folder is writable
+
+Step 2: Verify XAMPP is Running
+--------------------------------
+1. Open XAMPP Control Panel
+2. Click "Start" for Apache module
+3. Click "Start" for MySQL module
+4. Wait for both to show as running (green)
+
+Step 3: Create Database
+------------------------
+1. Open your web browser
+2. Go to: http://localhost/LMS/config/setup_db.php
+3. Watch for success message
+4. The system will create:
+   - Database: lms_db
+   - All required tables
+   - Default admin account
+
+Step 4: Access the System
+--------------------------
+1. Go to: http://localhost/LMS/
+2. You will be redirected to login
+3. Use default admin credentials (see section 4)
+4. Change admin password immediately
+
+====================================
+3. DATABASE SETUP
+====================================
+
+The setup_db.php script will automatically create:
+
+DATABASE: lms_db
+
+TABLES:
+1. users
+   - Stores all user accounts (admin and students)
+   - Contains login credentials and profile info
+   
+2. assignments
+   - Stores assignment details
+   - Includes title, description, deadline, and creator info
+   
+3. student_assignments
+   - Stores student submissions
+   - Tracks submission files, status, and grades
+   
+4. learning_materials
+   - Stores uploaded course materials
+   - Tracks file paths and upload information
+   
+5. student_progress
+   - Tracks student performance statistics
+   - Calculates grades and submission counts
+
+====================================
+4. DEFAULT CREDENTIALS
+====================================
+
+IMPORTANT: Change these immediately after login!
+
+Admin Account:
+- Username: admin
+- Password: admin123
+- Email: admin@lms.com
+- Role: Administrator
+
+To Change Admin Password:
+1. Login with above credentials
+2. Go to Users page
+3. Find your admin account
+4. Click "Reset Password"
+5. Enter new password twice
+6. Submit
+
+====================================
+5. ADMIN DASHBOARD & FEATURES
+====================================
+
+5.1 MAIN DASHBOARD
+URL: http://localhost/LMS/admin/dashboard.php
+
+Features:
+- View total students count
+- View total assignments count
+- View total learning materials count
+- Quick access to all admin functions
+- System overview and statistics
+
+5.2 USER MANAGEMENT
+URL: http://localhost/LMS/admin/users.php
+
+Create Student:
+- Full Name: Student's complete name
+- Username: Unique username (no spaces)
+- Email: Valid email address
+- Password: Temporary password (student should change later)
+- Click "Create Student" button
+
+Manage Students:
+- View all registered students
+- See registration date and status
+- Reset student password if forgotten
+- Delete student account (removes all submissions)
+
+5.3 ASSIGNMENT MANAGEMENT
+URL: http://localhost/LMS/admin/assignments.php
+
+Create Assignment:
+1. Enter assignment title
+2. Add detailed description
+3. Set deadline (date and time)
+4. Click "Create Assignment"
+
+Edit Assignment:
+1. Click "Edit" button on assignment
+2. Modify details
+3. Update deadline if needed
+4. Save changes
+
+View Submissions:
+1. Click "View Submissions" button
+2. See all student submissions for assignment
+3. Download student files
+4. Grade submissions (0-100 points)
+
+Delete Assignment:
+1. Click "Delete" button to remove assignment
+2. WARNING: This will delete all submissions!
+
+5.4 LEARNING MATERIALS
+URL: http://localhost/LMS/admin/materials.php
+
+Upload Material:
+1. Enter material title
+2. Add description
+3. Select file (PDF, DOCX, ZIP, etc.)
+4. Max file size: 100 MB
+5. Click "Upload Material"
+
+Manage Materials:
+- View all uploaded materials
+- Download materials
+- Delete materials
+- See upload date
+
+5.5 SUBMISSION & GRADING
+URL: http://localhost/LMS/admin/submissions.php
+
+View Submissions:
+1. Click on assignment to view submissions
+2. See all student submissions
+3. View submission date and time
+
+Grade Submission:
+1. Click "Grade" button on student submission
+2. Enter grade (0-100)
+3. Add comments/feedback
+4. Click "Submit Grade"
+
+Download Work:
+1. Click "Download" button to get student's file
+2. Save to your computer for marking
+
+====================================
+6. STUDENT DASHBOARD & FEATURES
+====================================
+
+6.1 MAIN DASHBOARD
+URL: http://localhost/LMS/student/dashboard.php
+
+Features:
+- Quick overview of progress
+- Recent assignments with submission status
+- Average grade display
+- Quick submit button for recent assignments
+
+6.2 ALL ASSIGNMENTS
+URL: http://localhost/LMS/student/assignments.php
+
+View Assignments:
+- Complete list of all assignments
+- See deadline for each
+- Check current submission status
+- View grades (when graded)
+- See teacher feedback
+
+Submit Assignment:
+1. Click "Submit" button for assignment
+2. Select file from your computer
+3. Max file size: 50 MB
+4. Supports: DOC, DOCX, PDF, TXT, ZIP, etc.
+5. Click "Submit Assignment"
+
+Status Meanings:
+- Pending: Not yet submitted
+- Submitted: Uploaded, waiting for grading
+- Graded: Teacher has graded with feedback
+
+6.3 LEARNING MATERIALS
+URL: http://localhost/LMS/student/materials.php
+
+Access Materials:
+1. View all available course materials
+2. See material title and description
+3. Click "Download" to get the file
+4. Save to your computer
+
+6.4 MY PROGRESS
+URL: http://localhost/LMS/student/progress.php
+
+Progress Statistics:
+- Total assignments
+- Number submitted
+- Number graded
+- Average grade (%)
+- Submission completion percentage
+
+Detailed View:
+- All assignments with status
+- Submission dates
+- Grades received
+- Teacher feedback/comments
+
+====================================
+7. FILE MANAGEMENT
+====================================
+
+7.1 UPLOAD LIMITS
+Assignment Files: 50 MB maximum
+Learning Materials: 100 MB maximum
+
+7.2 SUPPORTED FILE TYPES
+Any file type can be uploaded:
+- Common: PDF, DOCX, DOC, PPTX, XLSX
+- Archives: ZIP, RAR, 7Z
+- Text: TXT, CSV
+- Images: JPG, PNG, GIF
+- Videos: MP4, AVI, MOV
+
+7.3 FILE STORAGE
+Student Submissions: /uploads/assignments/
+Learning Materials: /uploads/materials/
+
+These folders store all uploaded files.
+Never delete directly - use the web interface.
+
+7.4 DOWNLOAD FILES
+- Click "Download" button from appropriate page
+- File downloads to your Downloads folder
+- May be prompted to save as different name
+
+====================================
+8. TROUBLESHOOTING
+====================================
+
+Problem: "Cannot connect to database"
+Solution:
+1. Check that MySQL is running in XAMPP (green status)
+2. Verify MySQL credentials in config/db.php
+3. Default: username=root, password=(empty)
+4. Check MySQL port (usually 3306)
+
+Problem: "Database lms_db not found"
+Solution:
+1. Run setup script: http://localhost/LMS/config/setup_db.php
+2. Check for any error messages
+3. Verify MySQL is running
+4. Try creating database manually in phpMyAdmin
+
+Problem: "Cannot login with admin account"
+Solution:
+1. Check username is exactly: admin
+2. Check password is exactly: admin123
+3. Verify database was created and populated
+4. Try resetting database (re-run setup_db.php)
+
+Problem: "File upload failed"
+Solution:
+1. Check file size is under limit (50/100 MB)
+2. Verify uploads/ folder exists
+3. Check folder permissions (should be 755)
+4. Clear browser cache
+5. Try different file format
+
+Problem: "Unauthorized access error"
+Solution:
+1. Make sure you're logged in
+2. Check your user role (admin vs student)
+3. Admin pages require admin account
+4. Student pages require student account
+5. Clear session: logout and login again
+
+Problem: "Database tables missing"
+Solution:
+1. Run config/setup_db.php again
+2. Check database lms_db exists in phpMyAdmin
+3. Verify all 5 tables are present
+4. If still missing, delete database and recreate
+
+Problem: "Page not found (404 error)"
+Solution:
+1. Check LMS folder is in C:\xampp\htdocs\LMS
+2. Verify all PHP files exist
+3. Check file names for typos
+4. Try the setup page: http://localhost/LMS/setup.php
+
+====================================
+9. SECURITY BEST PRACTICES
+====================================
+
+Password Security:
+- Change default admin password immediately
+- Use strong passwords (mix uppercase, numbers, special chars)
+- Never share login credentials
+- Logout when not using system
+- Don't save passwords in browser
+
+File Upload Safety:
+- Only upload legitimate assignment/material files
+- Avoid uploading executable files
+- Scan files with antivirus before uploading
+- Don't upload copyrighted material without permission
+
+Database Safety:
+- Regular backups of lms_db database
+- Don't share database credentials
+- Never expose config/db.php to internet
+- Monitor database size
+
+Access Control:
+- Only admin accounts should manage users
+- Students should only submit their own work
+- Review user permissions regularly
+- Disable inactive student accounts
+
+System Maintenance:
+- Keep XAMPP/PHP/MySQL updated
+- Monitor available disk space
+- Archive old assignment files periodically
+- Clean up unused accounts
+- Review upload folders for storage
+
+====================================
+10. ADDITIONAL NOTES
+====================================
+
+Passwords:
+- All passwords are hashed and cannot be recovered
+- If forgotten, must be reset by admin
+- Function: password_hash() and password_verify()
+
+Sessions:
+- Session timeout varies by browser
+- Logout to end session immediately
+- Browser back button won't work after logout
+- Closing browser doesn't auto-logout
+
+File Organization:
+/admin/        - Admin pages
+/student/      - Student pages
+/config/       - Database configuration
+/includes/     - Reusable functions
+/uploads/      - Uploaded files storage
+/css/          - Styling
+
+Customization:
+- CSS styling in: css/style.css
+- Edit site name in navbar sections
+- Modify colors and fonts in CSS
+- Add branding images (requires HTML changes)
+
+====================================
+Support Information
+====================================
+
+For common issues:
+1. Read README.txt for overview
+2. Check QUICKSTART.txt for setup
+3. Refer to this guide for detailed info
+4. Check your database in phpMyAdmin
+5. Enable error reporting in PHP for debugging
+
+Testing the System:
+1. Create test admin account
+2. Create test students
+3. Create test assignments
+4. Test student submissions
+5. Test grading and feedback
+6. Verify progress tracking
+
+====================================
+END OF GUIDE
+====================================
+
+Remember to:
+✓ Change default admin password
+✓ Create test accounts
+✓ Test all features
+✓ Set up regular backups
+✓ Keep system updated
+✓ Monitor user activity
+
+System created successfully!
+Visit http://localhost/LMS to begin.
+====================================
